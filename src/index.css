@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "IRANYekanX";
+  src: url("/fonts/IRANYekanXFaNum-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanX";
+  src: url("/fonts/IRANYekanXFaNum-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanX";
+  src: url("/fonts/IRANYekanXFaNum-DemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IRANYekanX";
+  src: url("/fonts/IRANYekanXFaNum-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --app-bg: #f5f5f7;
+  --app-card: #ffffff;
+  --app-menu: #ffffff;
+  --app-input-bg: #ffffff;
+  --app-text: #1d1d1f;
+  --app-text-muted: #525e70;
+  --app-border: #cbd2dc;
+  --app-input-border: #7b8798;
+  --app-accent: #0064d0;
+  --app-accent-hover: #004fa6;
+  --app-secondary-bg: #eaf2fc;
+  --app-secondary-text: #174f8b;
+  --app-primary-bg: #0067ce;
+  --app-primary-hover: #0054ad;
+  --app-ring: #0064d0;
+  --app-error-bg: #fbecec;
+  --app-error-border: #e5b3b3;
+  --app-error-text: #a3273a;
+  --site-header-inset: 12px;
+  --site-header-height: 68px;
+}
+
+:root.dark {
+  --app-bg: #151920;
+  --app-card: #202631;
+  --app-menu: #272f3d;
+  --app-input-bg: #171c25;
+  --app-text: #f3f6fc;
+  --app-text-muted: #bac4d4;
+  --app-border: #465267;
+  --app-input-border: #7d899d;
+  --app-accent: #8ac2ff;
+  --app-accent-hover: #b6daff;
+  --app-secondary-bg: #233c59;
+  --app-secondary-text: #c6e1ff;
+  --app-primary-bg: #0067ce;
+  --app-primary-hover: #005bb8;
+  --app-ring: #8ac2ff;
+  --app-error-bg: rgba(224, 100, 110, 0.12);
+  --app-error-border: rgba(224, 100, 110, 0.4);
+  --app-error-text: #f0a3ac;
+}
+
+:root.dark.oled {
+  --app-bg: #000000;
+  --app-card: #0b0e14;
+  --app-menu: #11161f;
+  --app-input-bg: #07090d;
+  --app-border: #2a3342;
+}
+
+:root.no-animations *,
+:root.no-animations *::before,
+:root.no-animations *::after {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --site-header-inset: 8px;
+    --site-header-height: 64px;
+  }
+}
+
+@layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.65) transparent;
+  }
+
+  body {
+    font-family: "IRANYekanX", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    text-rendering: optimizeLegibility;
+  }
+
+  html[lang="en"] body {
+    font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+
+  html[dir="rtl"] body {
+    letter-spacing: 0;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--app-accent) 22%, transparent);
+  }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--app-ring);
+    outline-offset: 2px;
+  }
+}
+
+.brand-logo {
+  background: #ffffff;
+  border: 1px solid #d7d7dc;
+  flex-shrink: 0;
+}
+
+.site-header {
+  top: var(--site-header-inset);
+  width: calc(100% - 40px);
+  max-width: 1120px;
+  height: var(--site-header-height);
+  margin: var(--site-header-inset) auto 0;
+  background: color-mix(in srgb, var(--app-card) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--app-text) 16%, transparent);
+  border-radius: 18px;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 8px 32px #00000012, inset 0 1px 0 #ffffff26;
+}
+
+.dark .site-header {
+  background: color-mix(in srgb, var(--app-card) 84%, transparent);
+  box-shadow: 0 10px 36px #00000035, inset 0 1px 0 #ffffff0d;
+}
+
+@media (max-width: 639px) {
+  .site-header {
+    width: calc(100% - 20px);
+    border-radius: 16px;
+  }
+}
+
+/* Settings dropdowns */
+.settings-dropdown {
+  position: relative;
+  inline-size: min(100%, 14rem);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.settings-dropdown > button,
+.settings-dropdown [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  text-align: start;
+}
+
+.settings-dropdown > button {
+  border: 1px solid var(--app-input-border);
+  background: var(--app-input-bg);
+  color: var(--app-text);
+}
+
+.settings-dropdown > button:focus-visible,
+.settings-dropdown > button[aria-expanded="true"] {
+  outline: 2px solid var(--app-ring);
+  outline-offset: 2px;
+}
+
+.settings-dropdown svg {
+  flex: none;
+  color: var(--app-accent);
+}
+
+.settings-dropdown > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.settings-dropdown > ul {
+  position: absolute;
+  z-index: 20;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 0.375rem);
+  padding: 0.25rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.625rem;
+  background: var(--app-menu);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 25%);
+}
+
+.settings-dropdown [role="option"][data-active="true"],
+.settings-dropdown [role="option"]:hover {
+  background: var(--app-secondary-bg);
+  color: var(--app-secondary-text);
+}
